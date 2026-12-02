@@ -4,31 +4,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Nexa</title>
         <item>
-            <title>1.0.14</title>
-            <pubDate>Wed, 02 Dec 2026 00:04:28 -0600</pubDate>
+            <title>1.0.15</title>
+            <pubDate>Wed, 02 Dec 2026 01:05:01 -0600</pubDate>
             <link>https://bauerhaus.io/nexa/</link>
-            <sparkle:version>17</sparkle:version>
-            <sparkle:shortVersionString>1.0.14</sparkle:shortVersionString>
+            <sparkle:version>18</sparkle:version>
+            <sparkle:shortVersionString>1.0.15</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Nexa 1.0.14</h2>
-<p>A reliability and safety update: lots of small fixes, nothing you need to change.</p>
+            <description><![CDATA[<h2>Nexa 1.0.15</h2>
 <ul>
-  <li>If Tor can't connect, Nexa now keeps trying on its own (after 15 seconds, then longer gaps), and Settings has a Try Again button. Before, it could stay offline until you restarted it.</li>
-  <li>A message that fails to send can be sent again or discarded, and messages that were already decrypted are never lost if Nexa quits at the wrong moment.</li>
-  <li>An invite link works once. Opening it a second time, or opening your own, now says so instead of making a broken chat, and an invite that couldn't be answered leaves nothing behind.</li>
-  <li>Touch ID no longer turns itself off after a single hiccup. It's only switched off when your fingerprints really changed; then you unlock with your passphrase and can turn Touch ID on again in Settings.</li>
-  <li>Restoring a backup is all or nothing: if anything goes wrong partway, your current chats stay as they were.</li>
-  <li>Nexa no longer freezes for a moment while checking your passphrase.</li>
-  <li>Relays that ask Nexa to sign in are retried a few times instead of endlessly, and file uploads close their connections when done.</li>
-  <li>Server addresses that hide a private or local address inside an IPv6 one are now refused, as plain private addresses already were.</li>
-  <li>The QR scanner explains when it has no camera access, and contact names are tidied when you rename someone.</li>
-  <li>The Snowflake bridge's encryption library is updated with security fixes.</li>
+  <li>When your Mac has no network, the Tor status now says you're offline and that messages will send once you're back, instead of still saying "Connected to Tor".</li>
+  <li>In groups you can now paste files and screenshots into the message box, as in one-to-one chats, and the paperclip shows the file size limit.</li>
+  <li>Chats and groups now share the same code for sending and receiving messages and files, so they can't drift apart in how they look to relays.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.14.dmg" length="28886325" type="application/octet-stream" sparkle:edSignature="ChnNVcvGFA/h2uCESIHl8O3WlfVvDyibCAZUjuEHrTwYYZ7cKYCgEoBgDlmQFCBaOQxul17ISn40OTMgW+GJDA=="></enclosure>
+            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.15.dmg" length="28882182" type="application/octet-stream" sparkle:edSignature="Njg1hPsjPo0KLWLLtBxgKL0R5Ka6K7LpINZxOgYPP23wO6E9LhaStm7omr01q9HRVlvrunsYxDyqlIQK+YxMCQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: xsHJJEezF4eXvBeVpDPZCpjEmmzcgkGZBZ9p/g2rciRHjc7nt9T/1K544qYZTQ95nqfqcEQeHTaSjYFZuN3ZBA==
-length: 2686
+edSignature: PHwjPgza3ZGgGjxEKHGdhd/gSlfGkya/sOkSCXZRs7/Iiqpv8uGjDuFOREOt+7Ji3ucpfWSjHyCuNYpvvXbkDQ==
+length: 1622
 -->
