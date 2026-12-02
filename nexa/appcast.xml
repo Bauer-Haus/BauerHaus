@@ -4,23 +4,27 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Nexa</title>
         <item>
-            <title>1.0.15</title>
-            <pubDate>Wed, 02 Dec 2026 01:05:01 -0600</pubDate>
+            <title>1.0.16</title>
+            <pubDate>Wed, 02 Dec 2026 07:36:06 -0600</pubDate>
             <link>https://bauerhaus.io/nexa/</link>
-            <sparkle:version>18</sparkle:version>
-            <sparkle:shortVersionString>1.0.15</sparkle:shortVersionString>
+            <sparkle:version>19</sparkle:version>
+            <sparkle:shortVersionString>1.0.16</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Nexa 1.0.15</h2>
+            <description><![CDATA[<h2>Nexa 1.0.16</h2>
 <ul>
-  <li>When your Mac has no network, the Tor status now says you're offline and that messages will send once you're back, instead of still saying "Connected to Tor".</li>
-  <li>In groups you can now paste files and screenshots into the message box, as in one-to-one chats, and the paperclip shows the file size limit.</li>
-  <li>Chats and groups now share the same code for sending and receiving messages and files, so they can't drift apart in how they look to relays.</li>
+  <li>Search: find any message or chat from the search field at the top of the sidebar, in all chats or just the open one. Choosing a result takes you straight to the message. Search runs on your Mac only and never writes an index to disk.</li>
+  <li>Reply to a message: right-click it and choose Reply. Your reply shows what it answers, and clicking the quote takes you to the original. Someone on an older Nexa sees the reply as a normal message.</li>
+  <li>Pin chats to the top of the list, and mute chats or groups you don't need notifications from. Right-click a chat in the sidebar for Pin, Mute and Mark as Read.</li>
+  <li>Copy a message, delete one, or clear a whole chat from your Mac. Deleting a message that hasn't gone out yet means it's never sent. The other person keeps their copy.</li>
+  <li>The Dock icon shows how many unread messages you have (muted chats aren't counted, and nothing shows while Nexa is locked). You can turn it off in Settings.</li>
+  <li>New in Settings: a disappearing-messages timer for new chats you start, opening Nexa when you log in, and an optional menu bar icon with a dot for unread messages.</li>
+  <li>Nexa now also locks when the screen saver starts and when you switch to another user on your Mac.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.15.dmg" length="28882182" type="application/octet-stream" sparkle:edSignature="Njg1hPsjPo0KLWLLtBxgKL0R5Ka6K7LpINZxOgYPP23wO6E9LhaStm7omr01q9HRVlvrunsYxDyqlIQK+YxMCQ=="></enclosure>
+            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.16.dmg" length="29061517" type="application/octet-stream" sparkle:edSignature="q2D7w40YtK8p/lGTaFDm53jRehTJY4T2cYgPOGUoEPFAiqD9TUxV9iD4t+/Cf1fGczE0HyoVJb2w8MrTXeCUCQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: PHwjPgza3ZGgGjxEKHGdhd/gSlfGkya/sOkSCXZRs7/Iiqpv8uGjDuFOREOt+7Ji3ucpfWSjHyCuNYpvvXbkDQ==
-length: 1622
+edSignature: 3AwCc3O3BPysgGcUj66Dssipo7l/NbFMjvnnJ/472PFz7DVPGqD96vrDZfS3csNbZXa3/jK3dHHTf77GflzcAA==
+length: 2403
 -->
