@@ -4,31 +4,31 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Nexa</title>
         <item>
-            <title>1.0.13</title>
-            <pubDate>Thu, 19 Nov 2026 13:51:37 -0600</pubDate>
+            <title>1.0.14</title>
+            <pubDate>Wed, 02 Dec 2026 00:04:28 -0600</pubDate>
             <link>https://bauerhaus.io/nexa/</link>
-            <sparkle:version>16</sparkle:version>
-            <sparkle:shortVersionString>1.0.13</sparkle:shortVersionString>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.0.14</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Nexa 1.0.13</h2>
+            <description><![CDATA[<h2>Nexa 1.0.14</h2>
+<p>A reliability and safety update: lots of small fixes, nothing you need to change.</p>
 <ul>
-  <li>Messages now look like other private Nostr messages: same format on the outside and much smaller (a short text is under 1 KB instead of about 3 KB), so relays can no longer pick out Nexa's messages so easily. The post-quantum keys now travel in small pieces, a bit in each message. This works once both of you have 1.0.13; chats with someone on an older version keep working as before.</li>
-  <li>With Tor, Nexa builds far fewer new circuits (about 60% fewer in busy chats), which looks more like a normal Tor user and is lighter on the Tor network.</li>
-  <li>If a message gets no delivery receipt within a few hours, Nexa sends it once more, in case a relay lost it.</li>
-  <li>Connections now look like Safari's, and message times are spread over two days, as other private Nostr messages are.</li>
-</ul>
-<h3>Also new since 1.0.11 (from 1.0.12)</h3>
-<ul>
-  <li>Message headers and addresses now change along with the encryption keys. Someone who once copied a chat's keys from your Mac loses track of which messages belong to it within two replies, not just of what they say. This works once both of you have 1.0.12.</li>
-  <li>Group messages are now signed with a post-quantum signature (ML-DSA-65) as well, once everyone in the group has 1.0.12, so not even a quantum computer could fake who sent one. Existing groups switch at their next key change, and member codes change once; compare them again if you had. Group messages are now always padded to at least 8 KB.</li>
-  <li>The storage key is now kept out of swap and erased from memory as soon as Nexa locks.</li>
-  <li>Updates are safer: Nexa only installs one if the update list itself is signed with Nexa's update key, and checks the download before unpacking it.</li>
+  <li>If Tor can't connect, Nexa now keeps trying on its own (after 15 seconds, then longer gaps), and Settings has a Try Again button. Before, it could stay offline until you restarted it.</li>
+  <li>A message that fails to send can be sent again or discarded, and messages that were already decrypted are never lost if Nexa quits at the wrong moment.</li>
+  <li>An invite link works once. Opening it a second time, or opening your own, now says so instead of making a broken chat, and an invite that couldn't be answered leaves nothing behind.</li>
+  <li>Touch ID no longer turns itself off after a single hiccup. It's only switched off when your fingerprints really changed; then you unlock with your passphrase and can turn Touch ID on again in Settings.</li>
+  <li>Restoring a backup is all or nothing: if anything goes wrong partway, your current chats stay as they were.</li>
+  <li>Nexa no longer freezes for a moment while checking your passphrase.</li>
+  <li>Relays that ask Nexa to sign in are retried a few times instead of endlessly, and file uploads close their connections when done.</li>
+  <li>Server addresses that hide a private or local address inside an IPv6 one are now refused, as plain private addresses already were.</li>
+  <li>The QR scanner explains when it has no camera access, and contact names are tidied when you rename someone.</li>
+  <li>The Snowflake bridge's encryption library is updated with security fixes.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.13.dmg" length="28421542" type="application/octet-stream" sparkle:edSignature="/MUJneFV/pBOqM5MCpmlMmBbpaONotIOrnzKPKTyM2hCSHkM/2YaeqhGBIynH60qUWAxmOyDvxERLSbcnW1aCg=="></enclosure>
+            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.14.dmg" length="28886325" type="application/octet-stream" sparkle:edSignature="ChnNVcvGFA/h2uCESIHl8O3WlfVvDyibCAZUjuEHrTwYYZ7cKYCgEoBgDlmQFCBaOQxul17ISn40OTMgW+GJDA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: buO0k40tGlX0vJkrG+/GgGOU84+ySYj6RJTedK79SIP85bf6E+JXLnsKJDd9BXJvGGY3JlIWdN+YyQwoW26GDg==
-length: 2886
+edSignature: xsHJJEezF4eXvBeVpDPZCpjEmmzcgkGZBZ9p/g2rciRHjc7nt9T/1K544qYZTQ95nqfqcEQeHTaSjYFZuN3ZBA==
+length: 2686
 -->
