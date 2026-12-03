@@ -4,21 +4,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Nexa</title>
         <item>
-            <title>1.0.17</title>
-            <pubDate>Wed, 02 Dec 2026 07:51:46 -0600</pubDate>
+            <title>1.0.18</title>
+            <pubDate>Thu, 03 Dec 2026 10:24:42 -0600</pubDate>
             <link>https://bauerhaus.io/nexa/</link>
-            <sparkle:version>20</sparkle:version>
-            <sparkle:shortVersionString>1.0.17</sparkle:shortVersionString>
+            <sparkle:version>21</sparkle:version>
+            <sparkle:shortVersionString>1.0.18</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Nexa 1.0.17</h2>
+            <description><![CDATA[<h2>Nexa 1.0.18</h2>
 <ul>
-  <li>The menu bar icon (Settings ▸ Security ▸ Show Nexa in the menu bar) is now Nexa's own symbol, matching the app icon, with a small dot when you have unread messages.</li>
+  <li>Faraday: the developer can now pause Nexa for everyone with one signed instruction, for a serious problem such as a flaw in the protocol. While it's on, Nexa sends and receives nothing and shows a banner saying so. Your messages and keys stay on your Mac, and everything picks up again by itself once the pause is lifted. How it works and what it can't do are written up in PROTOCOL.md, ARCHITECTURE.md and docs/SECURITY.md.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.17.dmg" length="29063386" type="application/octet-stream" sparkle:edSignature="mvbR1DRWEJCxwkrKToSNFlKQVafvTYfOIKKmrO5nvpQF0q1+31QshCA/rzLDFPcdi2WT7RaSYWHIha79EJ4RBA=="></enclosure>
+            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.18.dmg" length="29128156" type="application/octet-stream" sparkle:edSignature="F5lLiLuu2z7ctLb3LNrqUkyX4bQgatb40fFAjG6gQBj1g2Vk0O26tvK6doobXSpfnITsOAno92bgTyDaeOZyCQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: bW5fz1IYOjvuWAaJsolddY6oL5y6NkyYz0WnQHO44/uTFhlmGYYzlP821hUAINzM92MBRACROB5uNuS4WSIyAA==
-length: 1328
+edSignature: sLL4Oib7fcFoq+jtjbgIcX28zJELNfMgN4CBsinlKSHFCPXlzxWc9swwUNbbKwue73GQfYteXVULDJYArrccCA==
+length: 1584
 -->
