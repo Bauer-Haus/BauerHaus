@@ -55,7 +55,7 @@ graph TD
         DSS["DragSnapSettings<br/>mode · layout · trigger · enabled · first-launch defaults"]
         ES["EdgeSnap<br/>edge and corner zones · guide shapes"]
         AT["AppleTiling<br/>reads macOS's own tiling settings"]
-        WL["WindowLookup<br/>window at point · coordinate flips · CGWindowInfo"]
+        WL["WindowLookup<br/>window at point · coordinate flips · snap rects · CGWindowInfo"]
         AXH["AX<br/>typed attribute reads and writes"]
         LM["Layout Model<br/>Preset.layout · GridMerges.blocks"]
         MATH["SnapMath<br/>placement arithmetic · plain rects in, rects out"]
@@ -188,6 +188,8 @@ Each file holds one job. `WindowController` is split by job into extensions in f
 | `Helper/MenuBarIcon.swift` | The menu bar icon |
 
 Settings is one file per tab (`SettingsGeneralTab`, `SettingsShortcutsTab`, `SettingsMouseTab`, `SettingsLayoutsTab`), built from `SettingsCard` and `SettingsCaption` in `SettingsComponents.swift`; `SettingsView` holds only the tab bar and the permission banner. A grid or size half-made on My Layouts lives in `LayoutDraft`, which the window keeps rather than the tab, so switching tabs leaves it as it was. `ShortcutText`, which writes the shortcuts out, sits beside `ShortcutModifiers` in `HotKeys.swift`.
+
+Each file imports only what it uses, and the narrowest module that has it. The pure geometry and settings files (`SnapMath`, `EdgeSnap`, `ZoomPaletteGeometry`, `Models`, `DragSnapSettings`) import Foundation or CoreGraphics and nothing from the UI, so they test without AppKit or SwiftUI. Files that touch windows import AppKit, which already brings in CoreGraphics and the Accessibility API; ApplicationServices appears on its own only where the Accessibility API is all a file needs. SwiftUI is imported only by views and by the overlays that host them. The project builds with member import visibility on, so a missing import is a compile error rather than something picked up from another file. Turning a zone into a rect on a display is `WindowLookup.snapRect(for:on:)`, beside the other screen conversions.
 
 ## Notable Mechanisms
 
