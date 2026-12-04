@@ -16,7 +16,7 @@ graph TD
         MenuBarView["MenuBarView"]
         Overlay["PermissionOverlay"]
         SWM["SettingsWindowManager<br/>NSWindow + NSHostingController"]
-        SettingsView["SettingsView<br/>General · Shortcuts · Mouse · My Layouts tabs"]
+        SettingsView["SettingsView<br/>General · Shortcuts · Mouse · My Layouts tabs, a file each · LayoutDraft"]
         Snap["SnapLayoutView"]
         Cell["PresetCell"]
         Grid["GridBuilderView<br/>cell selection · grouping"]
@@ -47,8 +47,8 @@ graph TD
 
         subgraph WC_Logic ["WindowController Internals"]
             Geo["Keyboard Moves<br/>KeyboardMove · target worked out on the move queue · WindowMove.perform"]
-            Perm["Permission Watch<br/>trust notification + 1s poll"]
-            Cycle["Cycle State<br/>5s arrow-key timeout · last layout snap"]
+            Perm["Permission Watch<br/>WindowController+Permissions · trust notification + 1s poll"]
+            Cycle["Cycle State<br/>WindowController+Cycling · 5s arrow-key timeout · last layout snap"]
         end
 
         DSM["DragSnapMonitor<br/>global mouse monitors · drag detection"]
@@ -172,6 +172,22 @@ graph TD
     class SPK,Feed net;
     class TA target;
 ```
+
+## Where the code lives
+
+Each file holds one job. `WindowController` is split by job into extensions in files of their own, while its stored state stays on the class, so nothing that reads it changed:
+
+| File | Job |
+|---|---|
+| `WindowController.swift` | The app's state, its observers, and the moves a shortcut or menu click makes on the front window |
+| `WindowController+Cycling.swift` | Shortcut presses: a layout and its zone cycle, Center, Restore, moving to another display |
+| `WindowController+Presets.swift` | Saved layouts: storing, naming, deleting, finding by name |
+| `WindowController+Permissions.swift` | Noticing and asking for Accessibility |
+| `KeyboardMove.swift` | What a keyboard move is, and where it puts a window (`placement`, pure) |
+| `WindowMove.swift` | The window-move queue and `WindowMove`, where every move ends |
+| `Helper/MenuBarIcon.swift` | The menu bar icon |
+
+Settings is one file per tab (`SettingsGeneralTab`, `SettingsShortcutsTab`, `SettingsMouseTab`, `SettingsLayoutsTab`), built from `SettingsCard` and `SettingsCaption` in `SettingsComponents.swift`; `SettingsView` holds only the tab bar and the permission banner. A grid or size half-made on My Layouts lives in `LayoutDraft`, which the window keeps rather than the tab, so switching tabs leaves it as it was. `ShortcutText`, which writes the shortcuts out, sits beside `ShortcutModifiers` in `HotKeys.swift`.
 
 ## Notable Mechanisms
 
