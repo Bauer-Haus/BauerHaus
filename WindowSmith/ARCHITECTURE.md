@@ -1,6 +1,6 @@
 # WindowSmith Architecture
 
-Reflects WindowSmith 1.5.0 (build 30).
+Reflects WindowSmith 1.5.1 (build 31).
 
 ```mermaid
 graph TD

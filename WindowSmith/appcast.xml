@@ -3,27 +3,18 @@
     <channel>
         <title>WindowSmith</title>
         <item>
-            <title>1.5.0</title>
-            <pubDate>Thu, 26 Nov 2026 06:43:05 -0600</pubDate>
+            <title>1.5.1</title>
+            <pubDate>Fri, 04 Dec 2026 11:23:03 -0600</pubDate>
             <link>https://bauerhaus.io/WindowSmith/</link>
-            <sparkle:version>30</sparkle:version>
-            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
+            <sparkle:version>31</sparkle:version>
+            <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Shortcuts</h2>
+            <description><![CDATA[<h2>Under the hood</h2>
 <ul>
-  <li>Press a layout's shortcut again to move the window on to that layout's next zone. With Split on &#8963;&#8997;1, press it once for the left half and again for the right.</li>
-  <li>Pick the modifier keys every shortcut uses in Settings &#8250; Shortcuts: &#8963;&#8997;, &#8963;&#8997;&#8984;, &#8963;&#8997;&#8679; or &#8963;&#8984;. &#8963;&#8997; stays the default, so nothing changes unless you choose another, and the layouts on your shortcuts stay where you put them.</li>
-  <li>Pressing a shortcut twice in quick succession now moves the window twice, one step after the other. Before, the two moves could run at once and fight, and Restore could then take the window somewhere it had never been.</li>
-  <li>Shortcuts now give a busy app, such as Xcode mid-build, up to a second to answer. Before, a shortcut could leave the window where it was if the app was slow.</li>
-  <li>An app that has stopped responding no longer makes WindowSmith's menu stall when you press a shortcut.</li>
-  <li>With three or more displays, moving a window to the next display now goes to the one that's actually beside it, in the order they sit in Displays settings.</li>
-</ul>
-<h2>Updates</h2>
-<ul>
-  <li>Check for Updates in the menu no longer leaves a WindowSmith icon in the Dock afterwards.</li>
+  <li>WindowSmith's code has been reorganised so that each rule lives in one place and is shared, rather than written out again wherever it was needed. Snapping, shortcuts, the green-button palette and Settings all work as before; this release makes the next ones easier to get right.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/WindowSmith/downloads/WindowSmith-1.5.0.dmg" length="7469211" type="application/octet-stream" sparkle:edSignature="pIbUv44eGOTy4V1tT/8FfubpB2Iz4ZkB1CCK6MMgj1+r+3C+0Bh0gJep/cKX2PzB9s1bhfCfibQEl1Fy9KxNAQ=="/>
+            <enclosure url="https://bauerhaus.io/WindowSmith/downloads/WindowSmith-1.5.1.dmg" length="7439515" type="application/octet-stream" sparkle:edSignature="FObAIOYKvB89ZoMhsoq2dglnN/OM/N5kDFzrXr1NbKfJ6hAxn7uu7+oxGnGHpBeSLwS6PGGTwbry7nqUS8LuDg=="/>
         </item>
     </channel>
 </rss>
