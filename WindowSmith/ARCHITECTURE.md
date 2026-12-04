@@ -20,8 +20,11 @@ graph TD
         Snap["SnapLayoutView"]
         Cell["PresetCell"]
         Grid["GridBuilderView<br/>cell selection · grouping"]
-        Preview["SnapPreviewOverlay<br/>borderless · click-through NSWindow"]
-        Guides["EdgeGuideOverlay<br/>click-through · full screen · lit zone"]
+        Preview["SnapPreviewOverlay<br/>zone preview"]
+        Guides["EdgeGuideOverlay<br/>full screen · lit zone"]
+        CTO["ClickThroughOverlay<br/>borderless · click-through NSWindow · rebuilt after sleep"]
+        Preview -->|draws in| CTO
+        Guides -->|draws in| CTO
         Palette["ZoomPalettePanel<br/>non-activating NSPanel · Liquid Glass · rebuilt per open"]
 
         App -->|hosts| MenuBarView
@@ -43,7 +46,7 @@ graph TD
         DP["DockPresence<br/>in the Dock only while Settings or an update check is up"]
 
         subgraph WC_Logic ["WindowController Internals"]
-            Geo["Keyboard Moves<br/>KeyboardMove · target worked out on the move queue"]
+            Geo["Keyboard Moves<br/>KeyboardMove · target worked out on the move queue · WindowMove.perform"]
             Perm["Permission Watch<br/>trust notification + 1s poll"]
             Cycle["Cycle State<br/>5s arrow-key timeout · last layout snap"]
         end
@@ -52,12 +55,14 @@ graph TD
         DSS["DragSnapSettings<br/>mode · layout · trigger · enabled · first-launch defaults"]
         ES["EdgeSnap<br/>edge and corner zones · guide shapes"]
         AT["AppleTiling<br/>reads macOS's own tiling settings"]
-        WL["WindowLookup<br/>window at point · coordinate flips"]
+        WL["WindowLookup<br/>window at point · coordinate flips · CGWindowInfo"]
+        AXH["AX<br/>typed attribute reads and writes"]
         LM["Layout Model<br/>Preset.layout · GridMerges.blocks"]
         MATH["SnapMath<br/>placement arithmetic · plain rects in, rects out"]
         ZPM["ZoomPaletteMonitor<br/>pointer resting on a green button · saved button corners"]
         ZPS["ZoomPaletteSettings<br/>one switch · palette + Apple's menu · restored on quit"]
 
+        SH["Shared Helpers<br/>DefaultsKey · StoredChoice · DiagnosticTrace · Timer.inCommonModes"]
         UD[("UserDefaults<br/>presets · hotkeys · drag-snap · green button · block visibility · settings tab · prompt flag")]
     end
 
@@ -119,7 +124,8 @@ graph TD
     DSS -.->|Arms / disarms| DSM
     DSM -->|Which window is moving| WL
     WL -->|Live frame during a drag · window under the pointer| CGW
-    WL -->|Element to move · green button · fallback frame| AX
+    WL -->|Element to move · green button · fallback frame| AXH
+    AXH -->|One copy-and-check per attribute| AX
     DSM -->|Previews the target zone| Preview
     DSM -->|Screen edges mode: zone under the pointer| ES
     DSM -->|Shows and lights the edges| Guides
@@ -144,10 +150,15 @@ graph TD
     SettingsView -->|Asks, then configures| ZPS
     ZPS -.->|Arms / disarms| ZPM
     ZPS -->|Hides / restores Apple's menu| GP
-    ZPM -->|Every window's button corner, at most once a second| CGW
+    ZPM -->|Every window's button corner, at most once a second| WL
     ZPM -->|Window and button under the pointer| WL
     ZPM -->|Opens beside the button| Palette
     ZPM == "Places that exact window" ==> WC
+
+    %% Shared helpers
+    SH -->|One name per saved setting| UD
+    DSM -->|Verbose tracing| SH
+    ZPM -->|Verbose tracing · common-mode timers| SH
 
     %% Updates
     UPD --> SPK
@@ -155,8 +166,8 @@ graph TD
     SPK -.->|Polls & verifies signature| Feed
 
     %% Assign Classes
-    class App,MenuBarView,Overlay,SWM,SettingsView,Snap,Cell,Grid,Preview,Guides,Palette ui;
-    class WC,HK,UPD,RM,DP,Geo,Perm,Cycle,UD,WC_Logic,DSM,DSS,ES,AT,WL,LM,MATH,ZPM,ZPS core;
+    class App,MenuBarView,Overlay,SWM,SettingsView,Snap,Cell,Grid,Preview,Guides,CTO,Palette ui;
+    class WC,HK,UPD,RM,DP,Geo,Perm,Cycle,UD,SH,WC_Logic,DSM,DSS,ES,AT,WL,AXH,LM,MATH,ZPM,ZPS core;
     class AX,WS,CG,GCD,SM,DNC,OSL,CGW,GP,WMP,CEV sys;
     class SPK,Feed net;
     class TA target;
@@ -164,7 +175,7 @@ graph TD
 
 ## Notable Mechanisms
 
-**Primary-display coordinate anchoring.** AppKit measures from the bottom-left of the primary display; the Accessibility API measures from the top-left. Every conversion is anchored to the display whose origin is `(0,0)` rather than `NSScreen.main`, which follows the key window and therefore reports a different — and differently sized — screen whenever the target window sits on a secondary monitor.
+**Primary-display coordinate anchoring.** AppKit measures from the bottom-left of the primary display; the Accessibility API measures from the top-left. Every conversion is anchored to the display whose origin is `(0,0)` rather than `NSScreen.main`, which follows the key window and therefore reports a different — and differently sized — screen whenever the target window sits on a secondary monitor. The flip itself is one function, `SnapMath.flipped(_:height:)`, which is its own inverse; `WindowLookup.flipped` supplies the primary display's height, and every rect and point conversion goes through it.
 
 **Permission detection without polling the user.** A menu bar app never receives `didBecomeActive` when the user flips the Accessibility switch in System Settings, so trust changes arrive two ways: an observer on the `com.apple.accessibility.api` distributed notification, plus a 1-second timer that runs only while untrusted and invalidates itself on grant. The timer is scheduled in `.common` run loop mode so it keeps firing while the menu bar popover is open.
 
@@ -184,7 +195,7 @@ graph TD
 
 **A preview that cannot swallow its own gesture.** The zone preview is a borderless, transparent `NSWindow` above the normal window level. It sits directly under the cursor for the entire drag, so it sets `ignoresMouseEvents` — without that it would consume the very drag it exists to illustrate.
 
-**A preview that survives a long sleep.** The preview window is created once and reused, and it joins every Space. After a long lid-closed sleep the Mac wakes from Deep Idle, treats the display as new hardware and rebuilds its Spaces, and a hidden window can come out of that belonging to none: ordering it front then reports success and shows nothing, indefinitely. So a hidden preview window is discarded on wake and on any display change, and every time it is shown it is asked whether it actually landed on the active Space; if not, it is replaced on the spot.
+**A preview that survives a long sleep.** The snap preview and the edge guides are both drawn in a `ClickThroughOverlay`, one class that holds the window, its fades and the recovery below, so the two cannot handle a lost Space differently. The window is created once and reused, and it joins every Space. After a long lid-closed sleep the Mac wakes from Deep Idle, treats the display as new hardware and rebuilds its Spaces, and a hidden window can come out of that belonging to none: ordering it front then reports success and shows nothing, indefinitely. So a hidden overlay window is discarded on wake and on any display change, and every time it is shown it is asked whether it actually landed on the active Space; if not, it is replaced on the spot.
 
 **One zone decomposition.** A saved grid is rows, columns and an optional list of grouped blocks. `Preset.layout` is the only place that turns that into zones, and it does so through `GridMerges.blocks` - the same function the Custom Grid Builder draws from. The hotkey, the arrow-key cycle, drag-to-snap, both miniatures, the green-button palette and the builder therefore cannot disagree about a layout's shape: there is one answer, not a copy of the arithmetic for each. Zones come out in row-major order with each group at its top-left cell, and that order is what the arrow keys walk.
 
@@ -220,12 +231,16 @@ Inside a saved corner the checks run from cheap to costly. The WindowServer name
 
 **Installing updates promptly.** With automatic updates on, Sparkle downloads an update in the background and normally holds it until the app quits. While it waits, every check, Check for Updates included, offers that same update again without reading the feed, and the scheduled checks stop too. A menu bar app that launches at login can go weeks without quitting, so a 1.3.8 copy holding 1.3.9 kept offering 1.3.9 after 1.4.0 was out. Since 1.4.1 the updater delegate takes the install over (`updater(_:willInstallUpdateOnQuit:immediateInstallationBlock:)` returns `true`) and runs Sparkle's install-and-relaunch at the first quiet moment: no mouse button held, which may be a drag being snapped, and none of WindowSmith's titled windows open, such as Settings or an update panel. Otherwise it looks again every 30 seconds. The relaunch goes through the same delegate call as any other, so Apple's green-button menu stays hidden across it.
 
-**Asynchronous injection.** Every move - keyboard snaps, size presets, Center, moving to another display, the green-button palette, drag to snap and Restore - goes through `WindowMove` on one serial background queue, one move at a time. The keyboard path (`moveFrontWindow`) reads the displays on the main thread and hands them over as plain rects (`ScreenGeometry`); everything that talks to the app happens on the queue: finding the front window, reading its frame, working out the target (`WindowController.target(for:)`, pure and unit-tested), moving it, and reading it back for Restore. A hung app therefore costs the queue a second, never the main thread, and two quick presses run strictly in turn, the second starting from where the first left the window. Before 1.4.4 the keyboard path looked the window up on the main thread and moved it on a concurrent queue, so two presses of ⌃⌥→ on an app that slides its windows could move one window at once, toggle `AXEnhancedUserInterface` against each other, and hand Restore a half-finished frame as the original. The palette or drag preview leaves the screen the moment a zone is chosen instead of waiting on the app, and the app is given up to a second to answer.
+**Asynchronous injection.** Every move - keyboard snaps, size presets, Center, moving to another display, the green-button palette, drag to snap and Restore - goes through `WindowMove` on one serial background queue, one move at a time. The keyboard path (`moveFrontWindow`) reads the displays on the main thread and hands them over as plain rects (`ScreenGeometry`); everything that talks to the app happens on the queue: finding the front window, reading its frame, working out the target (`WindowController.target(for:)`, pure and unit-tested), moving it, and reading it back for Restore. A hung app therefore costs the queue a second, never the main thread, and two quick presses run strictly in turn, the second starting from where the first left the window. Before 1.4.4 the keyboard path looked the window up on the main thread and moved it on a concurrent queue, so two presses of ⌃⌥→ on an app that slides its windows could move one window at once, toggle `AXEnhancedUserInterface` against each other, and hand Restore a half-finished frame as the original. The palette or drag preview leaves the screen the moment a zone is chosen instead of waiting on the app, and the app is given up to a second to answer. Every path ends in the same call, `WindowMove.perform`, which gives the app its time limit, moves the window, reads it back and notes the move for Restore - from a frame the caller already knows (where a drag began), from where the window is just before, or not at all, for Restore putting a window back.
 
 **One app-wide time limit.** `AXUIElementSetMessagingTimeout` on the system-wide element sets the limit for every Accessibility call in the process that has no limit of its own, and finding the element under the pointer can only be limited that way. Drag to snap sets it to 0.25s on every click and the green-button check to 0.1s on every hover, so it changes all the time. Anything that moves a window therefore carries its own: `WindowLookup.focusedWindow` gives the app and the window it answers with 1s (`moveTimeout`), and the palette and drag paths set 1s on the element they already hold. Before 1.4.4 the keyboard path had none, so after a hover a shortcut aimed at a busy Xcode or Electron app could run out of time and leave the window where it was.
 
 **Moving to another display.** ⌃⌥← and ⌃⌥→, outside a zone cycle, send the front window to the display beside it, keeping its place and size as fractions of the usable screen. Displays are taken left to right by their left edges, top to bottom where two share one, and the ends wrap round (`SnapMath.neighbourScreenIndex`). `NSScreen.screens` promises nothing about order beyond the primary display coming first, so before 1.4.4 following it could skip past the display beside the window once three were connected.
 
-**In the Dock only when needed.** WindowSmith is an agent app (`LSUIElement`), but its own windows - Settings and Sparkle's update panels - cannot come forward unless it is a regular app while they are up. `DockPresence` keeps two flags, Settings open and an update check under way, and is a regular app while either is set. Settings sets its flag on open and clears it on close; Check for Updates sets the other, and Sparkle's `standardUserDriverWillFinishUpdateSession` clears it when the check ends. Before 1.4.4 only closing Settings went back to the agent policy, so Check for Updates from the menu left a Dock icon behind, and closing Settings mid-check sent Sparkle's panel behind other apps.
+**In the Dock only when needed.** WindowSmith is an agent app (`LSUIElement`), but its own windows - Settings and Sparkle's update panels - cannot come forward unless it is a regular app while they are up. `DockPresence` keeps two flags, Settings open and an update check under way, and is a regular app while either is set; setting either flag applies the policy at once. Settings sets its flag on open and clears it on close; Check for Updates sets the other, and Sparkle's `standardUserDriverWillFinishUpdateSession` clears it when the check ends. Before 1.4.4 only closing Settings went back to the agent policy, so Check for Updates from the menu left a Dock icon behind, and closing Settings mid-check sent Sparkle's panel behind other apps.
+
+**One copy of each small rule.** Several rules used to be written out wherever they were needed, so they could drift apart. Each now lives once: whether two frames count as the same window (`CGRect.isNear`, with the 10pt allowance for apps that round sizes in `SnapMath.appRoundingTolerance`, shared by `WindowMove`, `RestoreLog` and the layout shortcuts); the 100-10,000pt hold on size presets (`SnapMath.clampedPresetSize`, used by placement and by the Settings fields); the display under a point (`WindowLookup.screen(containing:)`); and WindowSmith's own process (`WindowLookup.ownPid`). Every UserDefaults key is named in `DefaultsKey`, so the first-launch check builds its list of earlier settings from the same names the code writes, and a key cannot be misspelt in one place. Every pick-one-of setting - shortcut modifiers, block visibility, drag mode and trigger, the Settings tab - conforms to `StoredChoice`, which reads a missing or unrecognised saved value back as that setting's fallback. The drag and green-button watchers share `DiagnosticTrace` for their optional verbose logging and `GlobalEventMonitors` for adding and removing their event monitors, which also holds the rule that a watcher runs only when it is switched on and Accessibility is granted. Launch at Login is read and set through `LaunchAtLogin`, by Settings and by the green-button setting deciding whether Apple's menu should come back on quit, and the timers that must keep running while a menu is open come from `Timer.inCommonModes`.
+
+The two system interfaces are read in one place each, too. Every entry of the WindowServer's window list is read by `CGWindowInfo`, whose `isOtherAppWindow` is the single test - normal layer, another app's process - that drag to snap, the green-button corners and the window under the pointer all apply; the desktop-widget check reads the same entry's layer. Every Accessibility attribute goes through `AX`, which copies the value and checks its type before handing back an element, string, bool, point or size, so nothing elsewhere casts an untyped reference. Finding another app's element under the pointer, with its own time limit, is one function (`otherAppElement(at:timeout:)`) shared by the click path and the hover path.
 
 **Moves that arrive.** `WindowMove` writes size, then position, then size again, so an app that shrinks a window to fit the screen it is leaving gets the full size once the window is on the new one. It then reads the frame back and sends it again until the window is within 10pt of the target, the window stops moving between tries (a minimum size or a frame the app insists on), or five tries have gone by: the first is checked after 10ms and the rest after 100ms, so a window that never arrives is let go within about half a second. Apps with `AXEnhancedUserInterface` on, which they switch on for assistive tools such as VoiceOver or Grammarly, slide a window to its new frame, and a write sent mid-slide lands partway. Before 1.4.1 a layout could take ten clicks to arrive that way, a step at a time. `WindowMove` switches the setting off on the app for the move and puts it back afterwards, as Rectangle and Magnet do.
