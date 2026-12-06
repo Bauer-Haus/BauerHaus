@@ -3,18 +3,28 @@
     <channel>
         <title>WindowSmith</title>
         <item>
-            <title>1.5.1</title>
-            <pubDate>Fri, 04 Dec 2026 11:23:03 -0600</pubDate>
+            <title>1.5.2</title>
+            <pubDate>Sun, 06 Dec 2026 13:45:33 -0600</pubDate>
             <link>https://bauerhaus.io/WindowSmith/</link>
-            <sparkle:version>31</sparkle:version>
-            <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
+            <sparkle:version>32</sparkle:version>
+            <sparkle:shortVersionString>1.5.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Under the hood</h2>
+            <description><![CDATA[<h2>Battery</h2>
 <ul>
-  <li>WindowSmith's code has been reorganised so that each rule lives in one place and is shared, rather than written out again wherever it was needed. Snapping, shortcuts, the green-button palette and Settings all work as before; this release makes the next ones easier to get right.</li>
+  <li>WindowSmith now does almost nothing while you type. It used to wake up for every key you pressed in any app, just in case it was Escape for the green-button palette; it now listens for Escape only while the palette is open.</li>
+  <li>Clicks cost WindowSmith about a third less. A click that never turns into a window drag no longer asks the app you clicked anything at all, and the window under the pointer is looked up once instead of twice.</li>
+  <li>WindowSmith's timers let macOS run them alongside other work instead of waking the Mac just for them.</li>
+</ul>
+<h2>Drag to snap</h2>
+<ul>
+  <li>Clicking in an app that has stopped responding can no longer make WindowSmith stall for a moment.</li>
+</ul>
+<h2>Green-button palette</h2>
+<ul>
+  <li>Right after a shortcut moves a window, resting the pointer on that window's green button opens the palette at once, rather than up to a second later.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/WindowSmith/downloads/WindowSmith-1.5.1.dmg" length="7439515" type="application/octet-stream" sparkle:edSignature="FObAIOYKvB89ZoMhsoq2dglnN/OM/N5kDFzrXr1NbKfJ6hAxn7uu7+oxGnGHpBeSLwS6PGGTwbry7nqUS8LuDg=="/>
+            <enclosure url="https://bauerhaus.io/WindowSmith/downloads/WindowSmith-1.5.2.dmg" length="7443099" type="application/octet-stream" sparkle:edSignature="22NHnSLdKGHRvmwoSuOBTRGBQ617Awb93PC1sVkAIOQLjkrdCELwzVeZbXEwvljikhLZ6SSeXtpIHEyC7/K9Dg=="/>
         </item>
     </channel>
 </rss>
