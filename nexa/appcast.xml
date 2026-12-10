@@ -4,21 +4,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Nexa</title>
         <item>
-            <title>1.0.19</title>
-            <pubDate>Thu, 03 Dec 2026 10:45:27 -0600</pubDate>
+            <title>1.0.20</title>
+            <pubDate>Thu, 10 Dec 2026 13:52:42 -0600</pubDate>
             <link>https://bauerhaus.io/nexa/</link>
-            <sparkle:version>22</sparkle:version>
-            <sparkle:shortVersionString>1.0.19</sparkle:shortVersionString>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>1.0.20</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Nexa 1.0.19</h2>
+            <description><![CDATA[<h2>Nexa 1.0.20</h2>
 <ul>
-  <li>When Nexa is paused by the developer, the notice now sits at the top of the chat instead of under the search field, and the status line at the bottom of the sidebar says so too.</li>
+  <li>Nexa opens much faster when you have a long history: about five times faster with tens of thousands of messages. Each chat starts with its newest messages, and older ones load as you scroll up, open a search result or tap a quoted reply. Search, Clear Chat and Delete Chat still cover your whole history.</li>
+  <li>Switching between chats is instant, and scrolling the chat list is smooth with many chats.</li>
+  <li>The connection status at the bottom of the sidebar is now a single line. Click it for details about Tor and your relays.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.19.dmg" length="29130681" type="application/octet-stream" sparkle:edSignature="AxQvku8CHcQiS4bTNN7AK0O6XILc4phDH+0ZwZXAeirNVpurp4XDWsvIX2kFq6NKNEs54s7n6M9w4m6ddIEuAQ=="></enclosure>
+            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.20.dmg" length="29239459" type="application/octet-stream" sparkle:edSignature="VKs2QTJG8x3+dVnFDHwrw2Zb+J3fLUzaUXXCQ484qKUMxLYH2rRYwI1EF+qRCL9uGtv6Yn6tSDvWJLv4zWoSDQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Xfjc9nKUhLhUFA34//489ZEqL0aBTRowXnuAMhdTvg6qzZ0/LaLgqWgwhezP4HQ3RGbuWwgM6xfvnhwoTxeYDQ==
-length: 1337
+edSignature: 61VcuYBH25RinicMZ2Q/1u+52DBJbkj1BGD/R+JJUaAQOTTEEo9l+NrTSE8VQR+8oZJLNB0fs062MB6BaQI1DQ==
+length: 1698
 -->
