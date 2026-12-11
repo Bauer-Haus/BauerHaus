@@ -4,23 +4,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Nexa</title>
         <item>
-            <title>1.0.20</title>
-            <pubDate>Thu, 10 Dec 2026 13:52:42 -0600</pubDate>
+            <title>1.0.21</title>
+            <pubDate>Thu, 10 Dec 2026 22:50:33 -0600</pubDate>
             <link>https://bauerhaus.io/nexa/</link>
-            <sparkle:version>23</sparkle:version>
-            <sparkle:shortVersionString>1.0.20</sparkle:shortVersionString>
+            <sparkle:version>24</sparkle:version>
+            <sparkle:shortVersionString>1.0.21</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Nexa 1.0.20</h2>
+            <description><![CDATA[<h2>Nexa 1.0.21</h2>
 <ul>
-  <li>Nexa opens much faster when you have a long history: about five times faster with tens of thousands of messages. Each chat starts with its newest messages, and older ones load as you scroll up, open a search result or tap a quoted reply. Search, Clear Chat and Delete Chat still cover your whole history.</li>
-  <li>Switching between chats is instant, and scrolling the chat list is smooth with many chats.</li>
-  <li>The connection status at the bottom of the sidebar is now a single line. Click it for details about Tor and your relays.</li>
+  <li>When Nexa connects through a Tor bridge, the status at the bottom of the sidebar now says which one, for example "Tor via Snowflake".</li>
+  <li>Updated the Tor and bridge components with the latest security and stability fixes.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.20.dmg" length="29239459" type="application/octet-stream" sparkle:edSignature="VKs2QTJG8x3+dVnFDHwrw2Zb+J3fLUzaUXXCQ484qKUMxLYH2rRYwI1EF+qRCL9uGtv6Yn6tSDvWJLv4zWoSDQ=="></enclosure>
+            <enclosure url="https://bauerhaus.io/nexa/downloads/Nexa-1.0.21.dmg" length="29240318" type="application/octet-stream" sparkle:edSignature="UP3TaSm8OfuIoI7Z6iVymlhJivgreJbszuvJVzzr8h33s5iPD9RT2sUn3HCqocCtsGWJa5XRS43/u7ncRrdmDQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 61VcuYBH25RinicMZ2Q/1u+52DBJbkj1BGD/R+JJUaAQOTTEEo9l+NrTSE8VQR+8oZJLNB0fs062MB6BaQI1DQ==
-length: 1698
+edSignature: yJ/TU/HDXvs5OQXL5V79i6cYV0wffbOmR0/rib/30/o9i+vlh9fCXIhK1MpDJRbKSHbX2d99OvrGkF35R7rHBg==
+length: 1388
 -->
