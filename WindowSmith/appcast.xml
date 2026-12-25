@@ -3,18 +3,29 @@
     <channel>
         <title>WindowSmith</title>
         <item>
-            <title>1.5.3</title>
-            <pubDate>Sun, 13 Dec 2026 20:29:04 -0600</pubDate>
+            <title>1.5.4</title>
+            <pubDate>Fri, 25 Dec 2026 15:49:34 -0600</pubDate>
             <link>https://bauerhaus.io/WindowSmith/</link>
-            <sparkle:version>33</sparkle:version>
-            <sparkle:shortVersionString>1.5.3</sparkle:shortVersionString>
+            <sparkle:version>34</sparkle:version>
+            <sparkle:shortVersionString>1.5.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Green-button palette</h2>
+            <description><![CDATA[<h2>Drag to snap</h2>
 <ul>
-  <li>The layout under your pointer now highlights the instant you reach it. Moving quickly across the layouts used to leave the highlight a step behind, or skip a box altogether; it now follows the pointer exactly, however fast you move.</li>
+  <li>Pulling a window out of a snap with a fast drag no longer makes it jump back behind the pointer.</li>
+  <li>Pressing ⌘ just before you let go now places the window freely, even if the pointer is already still.</li>
+</ul>
+<h2>Shortcuts and sizes</h2>
+<ul>
+  <li>Pressing a layout shortcut twice quickly now always moves on to the next zone, including for windows too wide to fit the zone.</li>
+  <li>A saved size taller than the screen keeps the window's title bar below the menu bar.</li>
+  <li>An app that has stopped responding holds up your other windows for about 2 seconds at most, down from about 6.</li>
+</ul>
+<h2>Accessibility on macOS 27.3</h2>
+<ul>
+  <li>macOS now lets you choose which apps WindowSmith may control. If only some are allowed, the menu and Settings say so, instead of leaving you to wonder why other windows don't move.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://bauerhaus.io/WindowSmith/downloads/WindowSmith-1.5.3.dmg" length="7449755" type="application/octet-stream" sparkle:edSignature="geWFBYgzQ8JXRMf9ljfOt7m5ZRvKTt+qPODBkWn8lcGaU/8mDZ68AwvxeYGteGSidn7sWNm58suYZIMer2n8Bg=="/>
+            <enclosure url="https://bauerhaus.io/WindowSmith/downloads/WindowSmith-1.5.4.dmg" length="7454363" type="application/octet-stream" sparkle:edSignature="UzKAdidC1TEGKesNGLEsDClSuXoH6qeYTmt8m7oLvc0tZdfqGdBa/Z9WiNNevrm0t4RHK0Xb0vfhI34tvAQSCQ=="/>
         </item>
     </channel>
 </rss>
